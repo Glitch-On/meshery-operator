@@ -168,7 +168,8 @@ Makefile from a temporary directory that stands in for a checkout, with
 `curl` stand-in first on `PATH` that records each call. It asserts that a
 `KIND` outside `LOCALBIN` is used as supplied (a note when it reports another
 version, an error when it is not an executable file, never a download), that a
-missing or older kind inside `LOCALBIN` is downloaded at the pin, that a
+missing or older kind inside `LOCALBIN` is downloaded at the pin, to a file
+other than `kind` in `LOCALBIN` that then replaces `kind`, that a
 relative, `./` or symlinked spelling of `LOCALBIN` counts as inside while a
 path through `LOCALBIN/..` counts as outside, that a `LOCALBIN/kind` symlink
 is replaced without writing to the file it points to, that a failed download

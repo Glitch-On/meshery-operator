@@ -170,8 +170,11 @@ Makefile from a temporary directory that stands in for a checkout, with
 version, an error when it is not an executable file, never a download), that a
 missing or older kind inside `LOCALBIN` is downloaded at the pin, that a
 relative, `./` or symlinked spelling of `LOCALBIN` counts as inside while a
-path through `LOCALBIN/..` counts as outside, and that a failed download fails
-the target. The tests pass their own
+path through `LOCALBIN/..` counts as outside, that a `LOCALBIN/kind` symlink
+is replaced without writing to the file it points to, that a failed download
+(a 404, or a transfer cut off partway) fails the target and keeps the older
+kind with no partial file left in `LOCALBIN`, and that a directory at
+`LOCALBIN/kind` fails the target untouched. The tests pass their own
 `KIND_VERSION`, so a pin bump never touches them. They need `make` but no
 network, and they drop an enclosing make's `MAKEFLAGS`, so an option such as
 `make -i test` cannot change how each case's make runs.

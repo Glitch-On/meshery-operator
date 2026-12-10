@@ -69,7 +69,9 @@ while `KIND=bin/../kind` is outside. The e2e targets (`make integration-tests`,
 Inside `bin/`, `make kind` downloads to a temporary file there and moves it
 over `bin/kind` only once the download is complete. A `bin/kind` that is a
 symlink to a kind installed elsewhere is therefore replaced by the pinned kind,
-and the file it pointed to is left alone. A failed, cut-off or interrupted
+and the file it pointed to is left alone. `mktemp` creates the temporary file
+under a name nobody can know in advance, so no symlink placed in `bin/`
+beforehand can redirect the download either. A failed, cut-off or interrupted
 download fails the target and leaves the older `bin/kind` as it was. A
 directory at `bin/kind` fails the target; remove it to install kind.
 
